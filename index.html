@@ -1160,7 +1160,7 @@
       }
     }
     @media (pointer: coarse) {
-      .topbar, .hero-overlay-card, html[data-theme="dark"] .nav-dock { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--surface); }
+      .topbar, .hero-overlay-card, .nav-dock { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--surface); }
     }
     #home-suivi { display: grid; gap: 10px; margin-top: 10px; }
     .sv-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
@@ -2943,6 +2943,10 @@
         <input class="search-in" id="jf-q" type="text" autocomplete="off" placeholder="Chercher une prise, un kata ou l'UV2 (ex. O-soto, Tomoe, Kata)…">
         <button type="button" class="search-clear" id="jf-clear" aria-label="Effacer"><svg><use href="#i-x"/></svg></button>
       </div>
+      <div class="quick-bar hub-search-wrap" style="margin-top:10px">
+        <button type="button" class="btn sm tatami" id="btn-new-fiche"><svg><use href="#i-plus"/></svg>Créer une fiche perso</button>
+        <button type="button" class="btn sm ghost" id="btn-uv2-draw"><svg><use href="#i-trophy"/></svg>Tirage Jury UV2</button>
+      </div>
       <div class="cat-hub" id="jf-hub"></div>
       <div id="jf-detail" hidden>
         <div id="jf-nav-bar"></div>
@@ -3524,6 +3528,24 @@
     { id:"tani-otoshi", sc:"j-kata-yokosutemi", titre:"Chute dans la vallée (Contre)", jp:"Tani-otoshi", cat:"Projections", niv:"Confirmé", dur:9, cle:"Sacrifice arrière-latéral redoutable en contre : glisser sa jambe loin derrière les talons d'uke et tomber sur le flanc.", etapes:["Kuzushi : absorber l'attaque d'uke, baisser son centre et fixer son buste vers l'arrière.","Tsukuri : glisser la jambe gauche tendue derrière ses deux talons sans frapper ses genoux.","Kake : s'allonger franchement sur le flanc gauche en tirant ses épaules dans le vide."], erreurs:["S'asseoir sur les fesses sans déséquilibrer le haut du corps.","Tomber sur l'arrière du genou d'uke."], var:"Contre privilégié sur O-goshi, Harai-goshi et Koshi-guruma.", sec:"Glisser la jambe au ras du tatami derrière les talons pour éviter toute blessure au genou d'uke." },
     { id:"sumi-gaeshi", sc:"j-kata-masutemi", titre:"Renversement dans l'angle", jp:"Sumi-gaeshi", cat:"Projections", niv:"Confirmé", dur:10, cle:"Idéal face à un adversaire penché en garde basse (Jigotai) : crocheter l'intérieur de sa cuisse et rouler sur le dos.", etapes:["Kuzushi : saisir haut dans le dos (ou ceinture) pour casser la posture d'uke vers l'avant.","Tsukuri : plonger le bassin sous lui et glisser le coup de pied sous sa cuisse interne.","Kake : rouler vers l'arrière-diagonale en élevant la jambe crochetée pour le retourner."], erreurs:["S'allonger loin d'uke sans coller sa poitrine.","Tirer dans l'axe au lieu de l'angle diagonal."], var:"Transition immédiate vers Tate-shiho-gatame (position montée).", sec:"Travail sur tatami épais." },
     { id:"yoko-shiho-gatame", sc:"j-newaza", titre:"Contrôle latéral à quatre coins", jp:"Yoko-shiho-gatame", cat:"Sol", niv:"Débutant", dur:7, cle:"Immobilisation de référence perpendiculaire à uke : poitrine lourde sur son sternum et hanches plaquées au sol.", etapes:["Se placer perpendiculairement sur le flanc d'uke, poitrine lourde sur son torse.","Passer une main sous sa tête (col) et l'autre entre ses jambes pour saisir sa ceinture.","Écarter les genoux ou tendre les jambes basses pour neutraliser toute tentative de pontage."], erreurs:["Rester trop haut sur les genoux en laissant de l'espace sous la poitrine.","Croiser ses propres chevilles."], var:"Transition fluide depuis Hon-kesa-gatame ou retournement sur tortue.", sec:"" }
+    ,{ id:"uki-otoshi", sc:"j-kata-te", titre:"Chute flottée", jp:"Uki-otoshi", cat:"Projections", niv:"Confirmé", dur:9, cle:"Projeter uniquement par le vide et la traction circulaire des mains sans jamais opposer de barrage.", etapes:["Kuzushi : reculer en Tsugi-ashi en tirant uke sur ses orteils avant-droits.","Tsukuri : au moment où il avance fortement, descendre le genou gauche au sol en pivotant le bassin.","Kake : guider sa manche vers le bas-arrière comme un volant jusqu'à sa bascule complète."], erreurs:["Poser le genou avant d'avoir créé le déséquilibre.","Tirer en ligne droite au lieu de décrire un arc."], var:"Ouverture officielle de la 1re série du Nage-no-kata (1er Dan).", sec:"", related:["kata-te-waza","tai-otoshi"] },
+    { id:"hane-goshi", sc:"j-uchimata", titre:"Hanche sautée", jp:"Hane-goshi", cat:"Projections", niv:"Confirmé", dur:10, cle:"Combiner le chargement sur la hanche et le ressort de la jambe fléchie contre la face avant de la cuisse d'uke.", etapes:["Kuzushi : traction haute-avant forte pour décoller les talons d'uke.","Tsukuri : pivot rapide, pied d'appui au centre, genou droit plié et collé contre le devant de sa cuisse.","Kake : pousser dans la jambe d'appui en faisant rebondir uke par-dessus la hanche."], erreurs:["Confondre avec Harai-goshi (jambe tendue) ou Uchi-mata (entre les cuisses).","Laisser un vide entre les deux hanches."], var:"Enchaînement O-uchi-gari → Hane-goshi.", sec:"", related:["harai-goshi","uchi-mata","o-uchi-gari"] },
+    { id:"harai-tsurikomi-ashi", sc:"j-deashi", titre:"Balayage du pied en pêchant", jp:"Harai-tsurikomi-ashi", cat:"Projections", niv:"Confirmé", dur:9, cle:"Soulever uke vers l'avant-haut tout en balayant la cheville de sa jambe en retrait.", etapes:["Kuzushi : tirer la manche et soulever le revers pour basculer uke vers son côté gauche.","Tsukuri : reculer le pied droit pour créer l'espace et armer la jambe gauche tendue.","Kake : balayer sa cheville droite vers le haut pendant que les mains tournent sèchement le volant."], erreurs:["Confondre avec Sasae-tsurikomi-ashi (blocage fixe) au lieu de balayer activement.","Se pencher en arrière."], var:"Très efficace en déplacement circulaire face à une garde opposée.", sec:"", related:["sasae-tsurikomi-ashi","de-ashi-barai","okuri-ashi-barai"] },
+    { id:"ashi-guruma", sc:"j-taiotoshi", titre:"Roue autour de la jambe", jp:"Ashi-guruma", cat:"Projections", niv:"Confirmé", dur:9, cle:"Tendre la jambe en barrage au niveau du genou d'uke sans contact de hanche et le faire rouler par-dessus.", etapes:["Kuzushi : tirer uke en grand cercle vers son avant-droite.","Tsukuri : pivoter sur la jambe d'appui en plaçant la jambe droite tendue devant son genou avancé.","Kake : rotation sèche des deux bras vers le tapis pour le faire basculer par-dessus l'axe."], erreurs:["Coller la hanche (devient Harai-goshi).","Frapper le genou au lieu de poser un barrage fluide."], var:"Alternative redoutable à Tai-otoshi sur un adversaire plus grand.", sec:"Barrage latéral fluide, jamais de choc direct dans la rotule.", related:["tai-otoshi","harai-goshi","o-guruma"] },
+    { id:"o-guruma", sc:"j-uchimata", titre:"Grande roue", jp:"O-guruma", cat:"Projections", niv:"Confirmé", dur:9, cle:"Placer la jambe tendue en travers du bas-ventre d'uke pour le faire pivoter sur un grand axe haut.", etapes:["Kuzushi : tirer fortement uke sur la pointe des pieds vers l'avant-droite.","Tsukuri : pied d'appui en retrait, jambe droite tendue horizontalement devant le haut de ses cuisses.","Kake : rabattre son buste par-dessus la jambe en tournant les épaules jusqu'au sol."], erreurs:["Monter la jambe trop bas (devient Ashi-guruma).","Plier la jambe d'appui et perdre la stabilité."], var:"Enchaînement depuis O-uchi-gari si uke verrouille ses hanches.", sec:"", related:["ashi-guruma","harai-goshi","o-uchi-gari"] },
+    { id:"ura-nage", sc:"j-kata-masutemi", titre:"Projection arrière en sacrifice", jp:"Ura-nage", cat:"Projections", niv:"Élite", dur:10, cle:"Absorber l'attaque de hanche d'uke, ceinturer bas et projeter en arc sur le flanc arrière.", etapes:["Kuzushi : descendre le bassin plus bas que celui d'uke, poitrine collée contre son flanc.","Tsukuri : ceinturer fermement sa taille et glisser ses appuis sous son centre de gravité.","Kake : extension explosive des hanches vers le ciel puis chute contrôlée sur l'épaule arrière-latérale."], erreurs:["Tirer uniquement avec les lombaires sans engager les jambes.","Retomber droit sur la nuque."], var:"Contre majeur sur O-goshi, Koshi-guruma et Ippon-seoi-nage.", sec:"Travail strictement sur tatami épais, tourner la tête sur le côté pour protéger les cervicales.", related:["tani-otoshi","kata-ma-sutemi"] },
+    { id:"yoko-otoshi", sc:"j-kata-yokosutemi", titre:"Renversement latéral", jp:"Yoko-otoshi", cat:"Projections", niv:"Confirmé", dur:8, cle:"Glisser sa jambe tendue au ras du tapis à l'extérieur du pied d'uke et chuter franchement sur le flanc.", etapes:["Kuzushi : fixer tout le poids d'uke sur son pied droit par une traction latérale franche.","Tsukuri : allonger la jambe gauche rasante devant sa cheville droite tout en descendant bas.","Kake : s'allonger sur le côté gauche en tirant ses épaules dans le prolongement du tapis."], erreurs:["S'asseoir sur les fessiers au lieu de tomber sur le flanc.","Lâcher le contrôle des manches."], var:"Efficace en contre sur une poussée latérale ou une esquive de balayage.", sec:"", related:["tani-otoshi","kata-yoko-sutemi"] },
+    { id:"sumi-otoshi", sc:"j-taiotoshi", titre:"Renversement dans l'angle (Te-waza)", jp:"Sumi-otoshi", cat:"Projections", niv:"Élite", dur:9, cle:"Technique pure de mains (Te-waza) : couper l'appui arrière d'uke en combinant traction de manche et poussée de revers.", etapes:["Kuzushi : provoquer un pas arrière d'uke pour charger son talon gauche.","Tsukuri : avancer le pied gauche à l'extérieur de son pied sans chercher le contact de hanche.","Kake : action simultanée : la main de manche tire vers le bas-arrière, la main de revers pousse vers son talon."], erreurs:["Chercher à soulever uke ou croiser ses propres appuis.","Arriver en retard sur le transfert de poids."], var:"Redoutable en contre sur une attaque arrière mal engagée.", sec:"", related:["uki-otoshi","tai-otoshi"] },
+    { id:"kami-shiho-gatame", sc:"j-katame-osae", titre:"Contrôle des quatre coins par-dessus", jp:"Kami-shiho-gatame", cat:"Sol", niv:"Débutant", dur:7, cle:"Plaquer les hanches au sol dans l'axe de la tête d'uke en verrouillant sa ceinture sous ses bras.", etapes:["Se placer dans le prolongement de la tête d'uke, poitrine lourde sur son sternum.","Passer les deux bras sous les siens pour saisir fermement sa ceinture des deux côtés.","Serrer les coudes contre ses côtes, baisser le front sur son ventre et écarter les jambes tendues sur les orteils."], erreurs:["Garder les fesses levées.","Écarter les coudes et laisser uke rentrer les avant-bras."], var:"Transition vers Kuzure-kami-shiho-gatame ou Yoko-shiho-gatame si uke tourne sur le flanc.", sec:"", related:["yoko-shiho-gatame","hon-kesa-gatame","katame-osaekomi"] },
+    { id:"kata-gatame", sc:"j-newaza", titre:"Contrôle par l'épaule", jp:"Kata-gatame", cat:"Sol", niv:"Débutant", dur:7, cle:"Emprisonner la tête et le bras d'uke dans un étau épaule-biceps tout en gardant un ancrage bas.", etapes:["Pousser le bras droit d'uke contre son propre visage avec l'épaule et la tête.","Passer le bras droit sous sa nuque et joindre les deux mains (paume contre paume, sans croiser les doigts).","Baisser le centre de gravité, genou collé au flanc d'uke et jambe extérieure tendue en appui."], erreurs:["Laisser un espace entre son épaule et le bras d'uke.","S'allonger trop loin et perdre la pression latérale."], var:"Transition naturelle depuis Hon-kesa-gatame quand uke pousse pour se dégager.", sec:"", related:["hon-kesa-gatame","katame-osaekomi"] },
+    { id:"okuri-eri-jime", sc:"j-uv-shime", titre:"Étranglement par les deux revers glissés", jp:"Okuri-eri-jime", cat:"Sol", niv:"Confirmé", dur:9, cle:"Depuis le dos d'uke, glisser la main haute profondément au col et tracter le revers opposé vers le bas.", etapes:["Contrôler le dos d'uke (crochets de jambes ou contrôle hanche) pour éviter qu'il ne s'échappe.","Glisser la main droite très profondément sur son revers gauche, pouce à l'intérieur.","Saisir le revers droit bas avec la main gauche, tirer les coudes vers l'arrière et gonfler la poitrine."], erreurs:["Saisir le revers trop bas (aucune pression sur la carotide).","Ne pas fixer les épaules d'uke avant de fermer."], var:"Enchaînement direct sur tortue (Kame) ou passage en Kata-ha-jime.", sec:"Relâcher instantanément au premier signal (tap) d'uke.", related:["hadaka-jime","uv2-shime-waza","retournement-kame"] },
+    { id:"hadaka-jime", sc:"j-uv-shime", titre:"Étranglement à mains nues", jp:"Hadaka-jime", cat:"Sol", niv:"Confirmé", dur:8, cle:"Contrôler le dos d'uke, placer le creux du coude sous son menton et fermer le levier sans tirer en arrière.", etapes:["Fixer uke contre sa poitrine depuis l'arrière, menton collé à sa tempe.","Glisser l'avant-bras droit sous son menton, bord radial plaqué sur le côté du cou.","Joindre les mains (ou main derrière sa nuque) et rapprocher les deux coudes en bombant le torse."], erreurs:["Écraser la mâchoire ou tirer uke vers l'arrière en se cambrant.","Croiser ses propres chevilles devant uke (risque de clé de cheville)."], var:"Redoutable dès qu'uke lève le menton pour défendre un retournement.", sec:"Arrêt immédiat au tap. Autorisé à partir de la catégorie Cadet.", related:["okuri-eri-jime","uv2-shime-waza"] },
+    { id:"ude-garami", sc:"j-uv-kansetsu", titre:"Clé de bras en torsion", jp:"Ude-garami", cat:"Sol", niv:"Confirmé", dur:8, cle:"Verrouiller le bras d'uke plié à 90° en figure de quatre et faire glisser son coude vers sa hanche.", etapes:["Depuis Yoko-shiho ou Tate-shiho-gatame, plaquer le poignet d'uke au tapis.","Passer l'autre bras sous son coude pour saisir son propre poignet (sans utiliser le pouce).","Garder son coude collé au flanc d'uke et glisser lentement son poignet vers sa hanche en soulevant légèrement le coude."], erreurs:["Laisser uke tendre le bras.","Appliquer une pression brusque sur l'épaule."], var:"Forme Kimura (vers la hanche) ou Americana (vers la tête).", sec:"Pression millimétrée et relâchement immédiat au tap.", related:["tachi-newaza","uv2-kansetsu-waza","yoko-shiho-gatame"] },
+    { id:"passages-garde", sc:"j-uv-osae", titre:"Passages de garde (Entre les jambes)", jp:"Ne-waza · Passage", cat:"Sol", niv:"Confirmé", dur:10, cle:"Fixer le bassin d'uke au sol et casser ses crochets avant de déborder sur le flanc.", etapes:["Posture haute et coudes rentrés pour ne pas se faire attirer en Sankaku-jime ou Juji-gatame.","Plaquer une jambe d'uke au tatami en contrôlant le pantalon au niveau du genou.","Passer le genou par-dessus sa cuisse ou contourner vivement en torero pour installer Yoko-shiho-gatame."], erreurs:["Plonger la tête en avant bras tendus entre ses jambes.","Rester à genoux sans contrôler les hanches d'uke."], var:"Enchaîner directement sur Kami-shiho ou Tate-shiho-gatame dès la hanche dépassée.", sec:"", related:["yoko-shiho-gatame","tate-shiho-gatame","uv2-newaza-osae"] },
+    { id:"defense-garde-sol", sc:"j-ebi", titre:"Défense sur le dos & Reprise d'initiative", jp:"Ne-waza · Garde", cat:"Sol", niv:"Confirmé", dur:8, cle:"Ne jamais rester plat dos : rester sur le flanc, casser la distance avec les tibias et menacer immédiatement.", etapes:["Maintenir les genoux entre soi et tori, pieds actifs sur ses hanches ou ses biceps.","Utiliser la crevette (Ebi) au moindre débordement pour replacer ses hanches face à lui.","Saisir une manche et un revers pour casser sa posture et renverser ou attaquer Sankaku / Juji-gatame."], erreurs:["S'allonger à plat dos bras écartés.","Attendre passivement le Matte de l'arbitre."], var:"Transition vers renversement ciseau ou prise de dos.", sec:"Ne jamais serrer les côtes avec les jambes croisées (Do-jime interdit).", related:["crevette-ebi","sankaku-jime","tachi-newaza"] },
+    { id:"reglement-shido", sc:"j-rei", titre:"Règlement IJF : Scores, Shido & Hansoku-make", jp:"Ippon · Waza-ari · Shido", cat:"Prises & Tactique", niv:"Débutant", dur:6, cle:"Comprendre précisément les fautes évite de perdre un combat gagné sur 3 Shido.", etapes:["Scores : Ippon (chute franche dos + vitesse + contrôle, 20s d'Osaekomi ou abandon) et Waza-ari (10s à 19s au sol ou projection partielle ; 2 Waza-ari = Ippon).","Shido fréquents : non-combativité, fausse attaque (tomber sans déséquilibre), sortie volontaire de la zone de combat, refus prolongé de Kumi-kata ou posture défensive excessive.","Hansoku-make direct : saisie sous la ceinture debout (sauf transition sol valide), plongée sur la tête (diving), geste dangereux."], erreurs:["Casser le Kumi-kata à deux mains sans attaquer immédiatement.","Reculer hors de la zone rouge sous pression."], var:"Relire la mise à jour réglementaire FFJDA / IJF avant chaque début de saison.", sec:"", related:["kumi-kata"] },
+    { id:"routine-jour-j", sc:"j-echauffement", titre:"Routine Compétition : Jour J & Récupération", jp:"Shiai · Échauffement", cat:"Prises & Tactique", niv:"Confirmé", dur:10, cle:"Arriver au 1er combat déjà en sueur légère et lucide, puis économiser son énergie entre les tours.", etapes:["H-30 min : mobilité dynamique (nuque, épaules, hanches) + 5 min de déplacements progressifs.","H-15 min : 3 séries de 10 Uchikomi rapides + 3 séquences de Kumi-kata actif avec partenaire pour monter le cardio.","Entre deux combats : boire par petites gorgées, se couvrir (sweat/veste) pour ne pas refroidir, 2 min de respiration calme et 1 seule consigne tactique pour le tour suivant."], erreurs:["Entrer à froid sur le 1er combat (bras tétanisés en 45 secondes).","S'épuiser avec un échauffement trop long avant l'appel."], var:"En cas d'attente longue (>45 min), refaire une réactivation courte de 5 min avant l'appel.", sec:"", related:["echauffement-5"] },
+    { id:"gestion-poids-pesee", sc:"j-posture", titre:"Gestion du poids & Préparation pesée", jp:"Catégorie IJF", cat:"Prises & Tactique", niv:"Confirmé", dur:7, cle:"Viser la stabilité à 1–2 % au-dessus de sa catégorie toute l'année plutôt que des coupes brutales.", etapes:["Suivre sa tendance sur 7 jours (poids à jeun le matin) plutôt qu'une seule pesée isolée.","Ajuster l'assiette dès J-10 : conserver un apport protéique suffisant pour préserver la force et réduire les aliments très salés ou ultra-transformés les 48 h avant la pesée.","Après la pesée : réhydratation progressive (eau + électrolytes) et collation digeste riche en glucides simples/complexes 2 h avant le 1er combat."], erreurs:["Couper l'eau brutalement ou faire un sauna la veille (chute directe de l'explosivité et risque santé).","Manger trop gras ou trop lourd juste après la pesée."], var:"Chez les jeunes (Benjamin à Junior), toujours privilégier la croissance et changer de catégorie si besoin.", sec:"Ne jamais pratiquer de déshydratation forcée sans encadrement médical/sportif.", related:["routine-jour-j"] }
   ];
 
   /* ==================== DONNÉES : 6 SYSTÈMES ÉLITE ==================== */
@@ -3534,6 +3556,8 @@
     { id:"tachi-newaza-link", sc:"j-newaza", titre:"Transitions Tachi-waza → Ne-waza", tag:"Continuité · Sans temps mort", resume:"Les meilleurs combattants marquent Ippon au sol sur les 3 secondes suivant une attaque debout avortée.", points:["Sur un O-uchi-gari ou Ko-uchi-gari contré, plonger directement sur le contrôle de jambe ou le dos.","Si uke tombe à plat ventre, attaquer immédiatement le retournement sur tortue (Kame) avant qu'il ne verrouille ses coudes.","Ne jamais attendre le Matte de l'arbitre : continuer tant que le combat n'est pas arrêté."], drills:["5 × 30s attaque debout manquée → transition immédiate vers Hon-kesa ou Juji-gatame."] },
     { id:"golden-score", sc:"j-kata", titre:"Gestion tactique du Golden Score", tag:"Endurance mentale · Shido", resume:"En prolongation, la lucidité posturale et le rythme d'attaques sincères font basculer la décision.", points:["Maintenir le menton rentré et les coudes serrés même sous fatigue élevée.","Lancer des attaques vraies toutes les 12 à 15 secondes pour imposer la pression des Shido.","Garder une technique d'urgence sûre qui ne laisse pas le dos exposé au sol."], drills:["4 × 1 min de randori haute intensité avec 30s de récupération active."] },
     { id:"kaeshi-waza", sc:"j-osoto", titre:"Contres & Esquives (Kaeshi-waza)", tag:"Timing · Absorption", resume:"Absorber l'impact dans ses hanches puis renvoyer instantanément l'inertie d'uke dans l'axe opposé.", points:["Sur O-soto-gari mal engagé : verrouiller la hanche, baisser le centre de gravité et renvoyer O-soto-gaeshi.","Sur Uchi-mata : pivoter le bassin en Sukashi ou bloquer pour Uchi-mata-gaeshi.","Toujours accompagner le contre jusqu'au contrôle au sol."], drills:["Travail à thème : 10 attaques annoncées / 10 contres contrôlés avec partenaire."] }
+    ,{ id:"gestion-bordure", sc:"j-deplacements", titre:"Contrôle du centre & Bordure de tatami", tag:"Spatialisation · Pression Shido", resume:"Maintenir le dos vers le centre et pousser l'adversaire dans la zone rouge crée des ouvertures franches et provoque des Shido.", points:["Tourner systématiquement en arc de cercle dès que le talon touche la limite rouge : ne jamais reculer droit.","Quand l'adversaire longe le bord pour rentrer au centre, couper sa trajectoire avec De-ashi-barai ou O-soto-gari.","En bordure, déclencher une attaque franche plutôt que de simplement pousser (pousser hors zone sans attaque est sanctionné)."], drills:["3 × 2 min de randori à thème : interdiction de laisser l'adversaire prendre le centre."] },
+    { id:"plan-contre-gaucher", sc:"j-kumikata", titre:"Plan de match contre garde opposée dominante", tag:"Stratégie Shiai · Adaptation", resume:"Face à un gaucher (ou droitier) qui impose sa main haute, l'objectif est de neutraliser son bras fort avant de lancer l'attaque intérieure.", points:["Priorité absolue au pied avant : garder son pied droit à l'extérieur de son pied gauche (ou inversement) pour bloquer son angle de hanche.","Contrôler son coude de revers par-dessous dès le Hajime pour empêcher sa saisie au col haut.","Enchaîner Ko-uchi-gari / O-uchi-gari entre ses jambes dès qu'il ouvre son appui arrière."], drills:["4 × 1 min de combat de Kumi-kata contre garde inversée + 10 entrées Ko-uchi → Seoi."] }
   ];
 
   /* ==================== DONNÉES : SÉANCES JUDO & MAISON ==================== */
@@ -3626,6 +3650,26 @@
       { nom:"Ne-waza (Osae · Shime · Kansetsu)", det:"2 retournements tortue + 3 étranglements + 3 clés de bras contrôlées." },
       { nom:"Bilan & Zanshin", det:"Debriefing posture, fluidité et gestion du souffle." }
     ], conseil:"Montre de l'efficacité et de la fluidité, pas une récitation statique.", sec:"Contrôle strict sur les clés et étranglements." }
+    ,{ id:"vitesse-ashi-waza", sc:"j-deashi", titre:"Timing & Vitesse Ashi-waza", niv:"Confirmé", dur:25, mat:"Tatami + partenaire", obj:"Affûter le coup d'œil et le balayage ras sur les déplacements adverses.", blocs:[
+      { nom:"Échauffement appuis rapides", det:"Ashi-sabaki multidirectionnel + sautillements chevilles souples." },
+      { nom:"Balayages en miroir", det:"3 × 1 min de De-ashi-barai et Okuri-ashi-barai sans projeter." },
+      { nom:"Enchaînements pieds → hanches", det:"3 séries de 8 : Sasae-tsurikomi-ashi → O-soto-gari ou Harai-goshi." },
+      { nom:"Randori Ashi-waza uniquement", det:"3 × 2 min où seuls les balayages et fauchages comptent." },
+      { nom:"Retour au calme", det:"Mobilité chevilles, mollets et respiration lente." }
+    ], conseil:"Ne regarde jamais les pieds de ton partenaire : sens le transfert de poids dans ses épaules.", sec:"" },
+    { id:"ne-waza-garde", sc:"j-uv-osae", titre:"Atelier Passage de garde & Contrôles", niv:"Confirmé", dur:25, mat:"Tatami + partenaire", obj:"Passer les jambes d'un adversaire actif sur le dos et verrouiller l'Osaekomi.", blocs:[
+      { nom:"Mobilité sol spécifique", det:"Crevettes, rotations bassin et dégagements de hanches (5 min)." },
+      { nom:"2 passages de garde propres", det:"3 séries de 6 passages par côté vers Yoko-shiho-gatame." },
+      { nom:"Défense garde active", det:"2 × 2 min en défenseur : conserver les genoux devant soi et menacer Sankaku." },
+      { nom:"Randori situationnel départ garde", det:"4 × 90s : 1 point si passage contrôlé 10s, 1 point si renversement ou soumission." }
+    ], conseil:"Garde toujours tes coudes rentrés près des côtes quand tu es entre les jambes d'uke.", sec:"Contrôle strict sur les clés et étranglements." },
+    { id:"randori-themes", sc:"j-kata", titre:"Randori tactiques à thèmes", niv:"Élite", dur:30, mat:"Tatami + partenaires", obj:"Traduire sa technique en automatismes de combat sous pression réelle.", blocs:[
+      { nom:"Échauffement complet + Uchikomi", det:"10 min progressives jusqu'à vitesse shiai." },
+      { nom:"Thème 1 — Première attaque en 10s", det:"2 × 3 min : obligation de déclencher dans les 10s après chaque Hajime." },
+      { nom:"Thème 2 — Continuité sol", det:"2 × 3 min : poursuivre 10 secondes au sol après chaque chute sans attendre Matte." },
+      { nom:"Thème 3 — Golden Score", det:"3 × 1 min haute intensité, 1 min de récupération complète." },
+      { nom:"Débriefing & retour au calme", det:"Noter 1 point fort et 1 axe à corriger dans le Carnet." }
+    ], conseil:"Accepte de tomber en randori d'entraînement pour oser tes vrais enchaînements.", sec:"" }
   ];
 
   const MAISON_SEANCES = [
@@ -3740,6 +3784,27 @@
       { nom:"Dips sur chaise", det:"3 séries de 12 répétitions." },
       { nom:"Extensions Superman", det:"3 séries de 15 répétitions en finition dorsale." }
     ], conseil:"Garde les épaules basses et loin des oreilles sur tous les mouvements.", sec:"" }
+    ,{ id:"m-calisthenics-judo", sc:"m-dips", titre:"Circuit Force & Calisthénie Judo", niv:"Confirmé", dur:30, mat:"Barre de traction / support dips / serviette", obj:"Développer force relative, tirage Kumi-kata, poussée et gainage athlétique.", blocs:[
+      { nom:"Échauffement articulaire complet", det:"Épaules, poignets, coudes, hanches et 2 séries d'activation légère (5 min)." },
+      { nom:"Tractions strictes (ou serviette)", det:"4 séries propres, amplitude complète, 90s de repos." },
+      { nom:"Dips contrôlés", det:"4 séries de 8 à 12 répétitions, épaules basses." },
+      { nom:"Pistol squats ou Squats bulgares", det:"3 séries de 6 à 8 répétitions par jambe, descente maîtrisée." },
+      { nom:"Pompes explosives + Relevés de genoux", det:"3 supersets : 12 pompes dynamiques + 12 relevés de genoux suspendus (ou Hollow hold)." },
+      { nom:"Retour au calme", det:"Relâchement des avant-bras, étirement dos et pectoraux." }
+    ], conseil:"Garde 1 à 2 répétitions en réserve sur les premières séries pour tenir la qualité technique jusqu'au bout.", sec:"Vérifie la stabilité de ta barre et de tes supports avant chaque série." },
+    { id:"m-explosivite-tapis", sc:"m-skater", titre:"Explosivité appuis & Vitesse de réaction", niv:"Confirmé", dur:20, mat:"Aucun", obj:"Gagner en vivacité de pied (Ashi-sabaki) et en détente latérale.", blocs:[
+      { nom:"Échauffement dynamique", det:"Montées de genoux légères, talons-fesses, mobilité chevilles et hanches." },
+      { nom:"Sauts patineur (Skater jumps)", det:"4 séries de 10 sauts latéraux explosifs avec stabilisation 1s sur un pied." },
+      { nom:"Squats sautés départ arrêté", det:"4 séries de 5 sauts maximaux, repos 60s." },
+      { nom:"Pompes Pike & dynamiques", det:"3 séries de 8 répétitions propres, qualité maximale." },
+      { nom:"Sit-through rapides", det:"3 séries de 12 passages fluides pour la rotation de hanche." }
+    ], conseil:"Le travail de vitesse exige de la fraîcheur : prends de vrais repos entre les séries.", sec:"" },
+    { id:"m-recup-post-randori", sc:"m-mobilite", titre:"Récupération active post-randori", niv:"Tous niveaux", dur:15, mat:"Tapis", obj:"Relâcher les tensions cervicales, lombaires, hanches et avant-bras après un gros entraînement.", blocs:[
+      { nom:"Respiration parasympathique", det:"3 min allongé : inspiration nasale 4s, expiration lente 6s." },
+      { nom:"Décompression nuque & épaules", det:"Mobilité cervicale douce et ouverture thoracique au sol." },
+      { nom:"Hanches 90/90 & psoas", det:"2 min par côté en relâchement progressif sans forcer." },
+      { nom:"Planche RKC & relâchement avant-bras", det:"2 × 12s de réactivation douce + étirements légers des fléchisseurs des doigts." }
+    ], conseil:"Aucune douleur aiguë : reste autour de 5/10 d'étirement et concentre-toi sur l'expiration.", sec:"" }
   ];
 
   /* ==================== DONNÉES : EXERCICES MAISON ==================== */
@@ -3786,6 +3851,12 @@
     { id:"shadow-sprawl", sc:"m-burpees", titre:"Shadow Kumi-kata & Sprawls", cat:"Cardio Combat", mat:"Aucun", reps:{ Débutant:"3 × 30s", Confirmé:"4 × 45s", Élite:"5 × 60s" }, judo:"Enchaîner déplacements en garde, esquives basses et relevés instantanés comme en plein combat.", depart:"Debout en posture de combat judo (Shizentai), mains devant toi comme pour saisir un partenaire imaginaire, genoux souples.", etapes:["Déplace-toi vivement en pas glissés (Ashi-sabaki) en mimant tes prises de garde (manche-revers).", "Toutes les 4 à 5 secondes, plonge vite mains au sol et lance les jambes loin derrière en sprawl (bassin bas près du sol, poitrine relevée, regard devant).", "Sans temps mort, ramène les pieds sous toi et redresse-toi instantanément en garde.", "Enchaîne déplacements et sprawls pendant toute la durée du round."], repere:"Sur le sprawl, tes hanches descendent lourdes vers le sol tout en gardant le dos gainé et les yeux devant toi, jamais collés au tapis.", erreurs:["Se relever lentement en regardant le sol.","Oublier de garder les mains actives."], tempo:"Intensité shiai · Récupération 45s entre rounds.", facile:"Sprawl lent en posant un pied après l'autre.", diff:"Ajouter une entrée Shadow Uchikomi à chaque relevé." },
     { id:"mollets-rebond", sc:"m-genoux", titre:"Rebond de chevilles & mollets", cat:"Jambes & Hanches", mat:"Aucun", reps:{ Débutant:"3 × 20s", Confirmé:"4 × 30s", Élite:"4 × 45s" }, judo:"Élasticité des chevilles et réactivité des appuis pour glisser et pivoter en un éclair.", depart:"Debout pieds largeur de hanches, genoux presque tendus (très légèrement souples), buste grand, mains sur les hanches ou relâchées.", etapes:["Décolle les talons et prends appui uniquement sur la boule des avant-pieds.", "Enchaîne de petits sautillements verticaux très rapides (3 à 5 cm de haut) en utilisant le ressort naturel des chevilles.", "Garde les talons constamment décollés du sol pendant toute la série.", "Concentre-toi sur un temps de contact au sol ultra-court et silencieux."], repere:"Tes genoux ne plient presque pas : tout le rebond vient des mollets et des tendons d'Achille.", erreurs:["Plier trop les genoux.","Retomber lourdement sur les talons."], tempo:"Très vif · Contact au sol ultra-court.", facile:"Montées lentes sur pointes de pieds (3 × 20).", diff:"Rebonds sur une seule jambe (15s par côté)." },
     { id:"pont-thoracique", sc:"m-mobilite", titre:"Ouverture thoracique & pont de hanche", cat:"Mobilité", mat:"Tapis", reps:{ Débutant:"2 × 5 / côté", Confirmé:"2 × 8 / côté", Élite:"3 × 10 / côté" }, judo:"Libère les épaules et la colonne thoracique pour des rotations complètes sur Seoi-nage et Uchi-mata.", depart:"Assis au sol, genoux fléchis pieds bien à plat largeur de hanches, main droite posée au sol derrière toi (doigts vers l'arrière), bras gauche reposant sur le genou.", etapes:["Pousse fort dans tes deux talons et ta main droite pour monter les hanches le plus haut possible vers le plafond.", "Dans le même mouvement, lance le bras gauche en grand arc au-dessus et derrière ta tête en ouvrant largement la poitrine.", "Prends une grande inspiration en haut, épaule d'appui repoussée du sol (loin de l'oreille), pendant 2 secondes.", "Redescends lentement les fesses au tapis en expirant, puis change de main d'appui."], repere:"Tu dois sentir une belle ouverture dans les épaules, la poitrine et l'avant des hanches, sans forcer le bas du dos.", erreurs:["Tasser l'épaule d'appui vers l'oreille.","Mouvement trop rapide."], tempo:"Lent · Grande inspiration en ouverture.", facile:"Amplitude modérée sans monter les hanches au maximum.", diff:"Maintien 3s en extension maximale." }
+    ,{ id:"tractions-strictes", sc:"m-grip", titre:"Tractions strictes (barre ou serviette)", cat:"Haut du corps & Grip", mat:"Barre fixe / serviette", reps:{ Débutant:"3 × 3-5 (excentriques)", Confirmé:"4 × 6-8", Élite:"4 × 10-12 (ou serviette)" }, judo:"Puissance maximale du grand dorsal et de la poigne pour imposer son Kumi-kata et tirer en Hikite.", depart:"Suspendu bras tendus à une barre fixe (ou deux serviettes passées sur la barre), mains légèrement plus larges que les épaules, épaules engagées vers le bas et jambes gainées.", etapes:["Abaisse d'abord les omoplates (dépression scapulaire) avant de fléchir les coudes.", "Tire explosivement la poitrine vers la barre en gardant les coudes pointés vers le bas-avant.", "Passe nettement le menton au-dessus de la barre sans donner d'à-coup avec les jambes.", "Contrôle la descente sur 2 à 3 secondes jusqu'à l'extension complète des bras."], repere:"Aucun balancement des hanches : serre les abdos et les fessiers comme en position Hollow.", erreurs:["Tirer avec le menton en avant sans engager le dos.","Demi-amplitude sans tendre les bras en bas."], tempo:"Montée explosive 1s · Descente contrôlée 2-3s.", facile:"Tractions négatives (descente lente 4s) ou rowing sous table.", diff:"Tractions sur deux serviettes ou lestées." },
+    { id:"pistol-squat", sc:"m-bulgare", titre:"Pistol squat (squat sur une jambe)", cat:"Jambes & Hanches", mat:"Aucun", reps:{ Débutant:"3 × 4 / jambe (assisté)", Confirmé:"3 × 6 / jambe", Élite:"4 × 8 / jambe" }, judo:"Force unipodale extrême, équilibre et mobilité de cheville pour résister sur une jambe (Uchi-mata, O-soto).", depart:"Debout sur une jambe, jambe libre tendue devant toi pied décollé du sol, bras tendus devant pour contrebalancer le buste.", etapes:["Pousse les hanches vers l'arrière tout en fléchissant le genou d'appui dans l'axe du pied.", "Contrôle lentement la descente jusqu'à ce que la cuisse touche presque le mollet, talon fermement ancré au sol.", "Maintiens la jambe libre tendue sans toucher le sol ni laisser le genou d'appui rentrer.", "Pousse fort dans toute la plante du pied en expirant pour revenir debout."], repere:"Le talon ne doit jamais décoller. Commence avec une petite cale sous le talon ou en descendant sur une chaise basse.", erreurs:["Genou d'appui qui rentre vers l'intérieur.","Talon qui se soulève."], tempo:"Descente 3s · Montée contrôlée.", facile:"Descente sur chaise/canapé ou main légère sur un montant de porte.", diff:"Pause 2 secondes en bas ou charge tenue devant soi." },
+    { id:"dips-paralleles", sc:"m-dips", titre:"Dips contrôlés (barres parallèles / 2 chaises)", cat:"Haut du corps & Grip", mat:"Barres parallèles ou 2 supports stables", reps:{ Débutant:"3 × 5", Confirmé:"4 × 8-10", Élite:"4 × 14" }, judo:"Force complète de poussée (pectoraux, triceps, épaules) pour repousser et verrouiller la garde.", depart:"En appui bras tendus entre deux supports stables de même hauteur, épaules basses et loin des oreilles, abdos gainés.", etapes:["Incline légèrement le buste vers l'avant (10–15°) et croise les chevilles derrière toi.", "Inspire en descendant lentement jusqu'à ce que les coudes forment un angle de 90° (épaules à hauteur des coudes).", "Garde les coudes relativement proches du corps sans les ouvrir brusquement.", "Expire en poussant franchement pour tendre les bras sans hausser les épaules."], repere:"Descends uniquement dans l'amplitude où tes épaules restent confortables et stables.", erreurs:["Épaules qui montent vers les oreilles.","Descente brutale trop profonde."], tempo:"Descente 2s · Montée dynamique.", facile:"Dips sur chaise pieds au sol.", diff:"Tempo lent 3-1-1 ou lest léger." },
+    { id:"releves-genoux", sc:"m-hollow", titre:"Relevés de genoux suspendus (ou au sol)", cat:"Gainage", mat:"Barre fixe ou tapis", reps:{ Débutant:"3 × 8 (au sol)", Confirmé:"3 × 12", Élite:"4 × 15 (jambes tendues)" }, judo:"Renforce les fléchisseurs de hanche, la sangle abdominale et le grip simultanément.", depart:"Suspendu à une barre fixe, bras tendus, épaules actives et corps immobile sans balancement.", etapes:["Enroule d'abord le bassin vers le haut (rétroversion) pour recruter les abdominaux profonds.", "Monte les genoux haut vers la poitrine en expirant, sans lancer les jambes avec de l'élan.", "Marque 1 seconde de contraction nette en haut.", "Redescends lentement en contrôlant le retour pour annuler tout balancier."], repere:"Le vrai travail se fait quand le bassin s'enroule, pas simplement en levant les genoux.", erreurs:["Se balancer d'avant en arrière.","Lâcher les épaules passivement."], tempo:"Montée 1s · Pause 1s · Descente 2s.", facile:"Relevés de genoux allongé sur le dos (tapis).", diff:"Jambes tendues jusqu'à la barre (Toes-to-bar)." },
+    { id:"pompes-pike", sc:"m-pompes", titre:"Pompes Pike (force épaules)", cat:"Haut du corps & Grip", mat:"Aucun", reps:{ Débutant:"3 × 6", Confirmé:"3 × 10", Élite:"4 × 12 (pieds surélevés)" }, judo:"Solidifie les deltoïdes et la stabilité au-dessus de la tête pour les saisies hautes et le Tsurite.", depart:"En position de V inversé : mains largeur d'épaules, hanches très hautes, jambes presque tendues sur les pointes.", etapes:["Regarde entre tes pieds et avance légèrement le sommet de la tête devant la ligne des mains en pliant les coudes à 45°.", "Descends lentement le front jusqu'à 2 cm du sol (en formant un triangle entre tes mains et ta tête).", "Expire en repoussant fort le sol jusqu'à tendre complètement les bras et engager les épaules.", "Garde les hanches hautes pendant toute la série."], repere:"Ta tête doit toujours descendre devant tes mains, jamais entre tes mains.", erreurs:["Coudes qui partent complètement sur les côtés.","Bassin trop bas (devient une pompe classique)."], tempo:"Descente 2s · Poussée contrôlée.", facile:"Mains sur le sol, pieds plus reculés.", diff:"Pieds posés sur une chaise." },
+    { id:"planche-rkc", sc:"m-planche", titre:"Planche RKC (tension maximale)", cat:"Gainage", mat:"Tapis", reps:{ Débutant:"3 × 12s", Confirmé:"4 × 15s", Élite:"4 × 20s" }, judo:"Générer une rigidité instantanée du tronc pour encaisser un choc ou exploser sur un Kake.", depart:"En planche avant-bras, coudes légèrement plus avancés que les épaules, poings fermés, jambes serrées.", etapes:["Contracte simultanément quadriceps, fessiers, abdominaux et dorsaux à 100 %.", "Tire isométriquement tes coudes vers tes orteils et tes orteils vers tes coudes sans rien bouger.", "Respire par petites expirations courtes et puissantes en gardant le ventre dur comme du béton.", "Relâche complètement après 12 à 20 secondes de tension maximale."], repere:"Si tu peux la tenir 45 secondes facilement, c'est que tu ne contractes pas assez fort.", erreurs:["Laisser les fessiers relâchés.","Creuser le bas du dos."], tempo:"Tension maximale 12–20s · Repos complet 45s.", facile:"Planche avant-bras classique.", diff:"Coudes avancés de 5 cm supplémentaires." }
   ];
 
   /* ==================== DONNÉES : 70 TERMES DU LEXIQUE ==================== */
@@ -3860,6 +3931,18 @@
     ["Kansetsu-waza","関節技","Techniques de luxation (uniquement sur le coude).","Sol"],
     ["Ebi","海老","Mouvement de la crevette pour reculer le bassin au sol.","Sol"],
     ["Kame","亀","Position défensive en tortue à quatre pattes.","Sol"]
+    ,["Zanshin","残心","Vigilance active maintenue avant, pendant et après la technique.","Principes"],
+    ["Ma-ai","間合い","Distance juste et intervalle de temps entre Tori et Uke.","Principes"],
+    ["Shikko","膝行","Déplacement codifié à genoux utilisé notamment en Katame-no-kata.","Dojo"],
+    ["Joseki","上席","Place d'honneur du dojo face à laquelle s'effectue le salut initial.","Dojo"],
+    ["Gokyo","五教","Classification traditionnelle des 40 projections du Kodokan en 5 groupes.","Projections"],
+    ["Ma-sutemi-waza","真捨身技","Techniques de sacrifice dans l'axe arrière (ex. Tomoe-nage).","Projections"],
+    ["Yoko-sutemi-waza","横捨身技","Techniques de sacrifice sur le côté (ex. Tani-otoshi).","Projections"],
+    ["Kaeshi","返し","Action de contrer une attaque adverse en retournant son inertie.","Principes"],
+    ["Sukashi","透かし","Esquive dans le vide suivie d'une projection sur le déséquilibre d'uke.","Principes"],
+    ["Kiken-gachi","棄権勝ち","Victoire par abandon ou forfait de l'adversaire.","Arbitrage"],
+    ["Fusen-gachi","不戦勝ち","Victoire par absence de l'adversaire au moment de l'appel.","Arbitrage"],
+    ["Hiki-wake","引き分け","Match nul (utilisé en rencontres par équipes).","Arbitrage"]
   ];
 
   /* ==================== ÉTAT PERSISTANT (100% VIERGE AU DÉMARRAGE POUR LE SUIVI) ==================== */
@@ -3882,6 +3965,12 @@
   let ficheNotes = Store.get("notes", {});
   let lexReview = Store.get("lexReview", {});
   let lastBackup = Store.get("lastBackup", null);
+  let customFiches = Store.get("customFiches", []);
+  if (Array.isArray(customFiches) && customFiches.length) {
+    customFiches.forEach(cf => {
+      if (cf && cf.id && !FICHES.some(f => f.id === cf.id)) FICHES.push(cf);
+    });
+  }
 
   let activeTimer = null;
 
@@ -4621,12 +4710,16 @@
 
   /* ==================== LIENS TECHNIQUES INTERACTIFS (RENRAKU-WAZA) ==================== */
   function findLinkedFiches(f) {
-    const hay = norm(f.var + " " + f.cle);
-    return FICHES.filter(other => {
-      if (other.id === f.id) return false;
+    const explicit = Array.isArray(f.related)
+      ? f.related.map(id => FICHES.find(x => x.id === id)).filter(Boolean)
+      : [];
+    const hay = norm((f.var || "") + " " + (f.cle || ""));
+    const auto = FICHES.filter(other => {
+      if (other.id === f.id || explicit.some(e => e.id === other.id)) return false;
       const jpClean = norm(other.jp.split("&")[0].trim());
       return jpClean.length >= 5 && hay.includes(jpClean);
     });
+    return [...explicit, ...auto];
   }
 
   /* ==================== OUVERTURE FICHES, ÉLITE, EXOS & SÉANCES ==================== */
@@ -4660,10 +4753,25 @@
         </div>
         <textarea class="fiche-note-area" id="fiche-note-in" placeholder="Ex. Mon repère manche-revers, sensation de placement…">${esc(ficheNotes[f.id] || "")}</textarea>
       </div>
+      ${f.custom ? `<div style="margin-top:14px;display:flex;justify-content:flex-end"><button type="button" class="btn sm ghost" id="btn-del-custom-fiche" style="color:var(--hanko);border-color:var(--hanko)">Supprimer ma fiche perso</button></div>` : ""}
       ${logBlockHTML(f.titre, "Judo", f.dur)}
     `, b => openFiche(id, b), isBack);
     bindMasterySelector();
     bindLogBlock();
+    if (f.custom && $("btn-del-custom-fiche")) {
+      $("btn-del-custom-fiche").addEventListener("click", () => {
+        const idx = FICHES.findIndex(x => x.id === f.id);
+        if (idx >= 0) FICHES.splice(idx, 1);
+        customFiches = customFiches.filter(x => x.id !== f.id);
+        Store.set("customFiches", customFiches);
+        rebuildSearchIndex();
+        syncDynamicCounts();
+        Drawer.close();
+        renderFiches();
+        renderCarnet();
+        showToast("Fiche personnelle supprimée");
+      });
+    }
     const noteIn = $("fiche-note-in");
     if (noteIn) {
       let nt = 0;
@@ -4724,6 +4832,12 @@
   }
 
   const EXO_MATCH_RULES = [
+    ["tractions-strictes", ["tractions", "traction"]],
+    ["pistol-squat", ["pistol squat", "pistol squats"]],
+    ["dips-paralleles", ["dips controles", "dips paralleles"]],
+    ["releves-genoux", ["releves de genoux", "hanging knee"]],
+    ["pompes-pike", ["pompes pike", "pike"]],
+    ["planche-rkc", ["planche rkc", "rkc"]],
     ["bulgare", ["bulgare"]],
     ["squat-saute", ["squat saute", "squats sautes"]],
     ["cossack", ["cossack"]],
@@ -5355,15 +5469,19 @@
       </div>`;
   }
 
-  // Recherche globale & Spotlight
-  const SEARCH_INDEX = [
-    ...FICHES.map(f => ({ key: norm(f.titre + " " + f.jp + " " + f.cat + " " + f.cle), t: f.titre, s: "Judo · " + f.cat, sc: f.sc, op: "fiche:" + f.id })),
-    ...EXOS.map(x => ({ key: norm(x.titre + " " + x.cat + " " + x.judo), t: x.titre, s: "Maison · " + x.cat, sc: x.sc, op: "exo:" + x.id })),
-    ...JUDO_SEANCES.map(s => ({ key: norm(s.titre + " " + s.obj), t: s.titre, s: "Séance Judo · " + s.dur + " min", sc: s.sc, op: "jseance:" + s.id })),
-    ...MAISON_SEANCES.map(s => ({ key: norm(s.titre + " " + s.obj), t: s.titre, s: "Séance Maison · " + s.dur + " min", sc: s.sc, op: "mseance:" + s.id })),
-    ...ELITE.map(s => ({ key: norm(s.titre + " " + s.tag), t: s.titre, s: "Élite · " + s.tag, sc: s.sc, op: "elite:" + s.id })),
-    ...GLOSS.map(([t, k, d]) => ({ key: norm(t + " " + k + " " + d), t: t + " " + k, s: d, sc: null, op: null, say: t }))
-  ];
+  // Recherche globale & Spotlight (index dynamique)
+  let SEARCH_INDEX = [];
+  function rebuildSearchIndex() {
+    SEARCH_INDEX = [
+      ...FICHES.map(f => ({ key: norm(f.titre + " " + f.jp + " " + f.cat + " " + f.cle), t: f.titre, s: "Judo · " + f.cat, sc: f.sc, op: "fiche:" + f.id })),
+      ...EXOS.map(x => ({ key: norm(x.titre + " " + x.cat + " " + x.judo), t: x.titre, s: "Maison · " + x.cat, sc: x.sc, op: "exo:" + x.id })),
+      ...JUDO_SEANCES.map(s => ({ key: norm(s.titre + " " + s.obj), t: s.titre, s: "Séance Judo · " + s.dur + " min", sc: s.sc, op: "jseance:" + s.id })),
+      ...MAISON_SEANCES.map(s => ({ key: norm(s.titre + " " + s.obj), t: s.titre, s: "Séance Maison · " + s.dur + " min", sc: s.sc, op: "mseance:" + s.id })),
+      ...ELITE.map(s => ({ key: norm(s.titre + " " + s.tag), t: s.titre, s: "Élite · " + s.tag, sc: s.sc, op: "elite:" + s.id })),
+      ...GLOSS.map(([t, k, d]) => ({ key: norm(t + " " + k + " " + d), t: t + " " + k, s: d, sc: null, op: null, say: t }))
+    ];
+  }
+  rebuildSearchIndex();
 
   function searchCatalog(rawQ) {
     const q = norm(rawQ.trim());
@@ -5484,10 +5602,10 @@
   ];
 
   const PROJ_SUB = {
-    "Jambes (Ashi)": ["o-soto-gari","o-uchi-gari","ko-uchi-gari","ko-soto-gari","ko-soto-gake","de-ashi-barai","okuri-ashi-barai","sasae-tsurikomi-ashi","hiza-guruma","uchi-mata"],
-    "Hanches (Koshi)": ["o-goshi","harai-goshi","sode-tsurikomi-goshi","tsurikomi-goshi","uki-goshi","koshi-guruma"],
-    "Bras & Épaules (Te)": ["ippon-seoi-nage","morote-seoi-nage","seoi-otoshi","tai-otoshi","kata-guruma"],
-    "Sacrifices (Sutemi)": ["tomoe-nage","soto-makikomi","tani-otoshi","sumi-gaeshi"]
+    "Jambes (Ashi)": ["o-soto-gari","o-uchi-gari","ko-uchi-gari","ko-soto-gari","ko-soto-gake","de-ashi-barai","okuri-ashi-barai","sasae-tsurikomi-ashi","hiza-guruma","uchi-mata","harai-tsurikomi-ashi","ashi-guruma","o-guruma"],
+    "Hanches (Koshi)": ["o-goshi","harai-goshi","sode-tsurikomi-goshi","tsurikomi-goshi","uki-goshi","koshi-guruma","hane-goshi"],
+    "Bras & Épaules (Te)": ["ippon-seoi-nage","morote-seoi-nage","seoi-otoshi","tai-otoshi","kata-guruma","uki-otoshi","sumi-otoshi"],
+    "Sacrifices (Sutemi)": ["tomoe-nage","soto-makikomi","tani-otoshi","sumi-gaeshi","ura-nage","yoko-otoshi"]
   };
 
   let jfCat = null, jfSub = "Tous", jfNiv = "Tous";
@@ -5616,6 +5734,99 @@
     if (bn) { jfNiv = bn.dataset.n; renderFiches(); }
   });
   bindSearchClear($("jf-q"), $("jf-clear"), () => renderFiches());
+
+  function openUV2Draw() {
+    const pickN = (arr, n) => {
+      const copy = arr.slice().sort(() => Math.random() - 0.5);
+      return copy.slice(0, Math.min(n, copy.length));
+    };
+    const projs = pickN(FICHES.filter(f => f.cat === "Projections"), 3);
+    const sols = pickN(FICHES.filter(f => f.cat === "Sol"), 2);
+    const renraku = FICHES.find(f => f.id === "uv2-renraku-kaeshi");
+    const liaison = FICHES.find(f => f.id === "uv2-liaison-debout-sol");
+    Drawer.open("Simulation Jury · UV2 1er Dan", `
+      <div class="kicker">Tirage aléatoire FFJDA</div>
+      <h2 style="margin-top:2px">Épreuve technique tirée au sort</h2>
+      <p style="font-size:0.84rem;color:var(--ink-2);margin-top:6px">Démontre chaque technique en déplacement à droite et à gauche, puis enchaîne sans temps mort.</p>
+      <h4>1. Projections (Gokyo)</h4>
+      <div class="list-card" style="margin-top:8px">
+        ${projs.map(f => `<button type="button" class="row-item" data-open="fiche:${f.id}"><div class="plate thumb-sm"><svg viewBox="0 0 160 100"><use href="#${f.sc}"/></svg></div><div class="row-main"><b>${esc(f.titre)}</b><small class="mono">${esc(f.jp)} · ${esc(f.niv)}</small></div><i class="chev"></i></button>`).join("")}
+      </div>
+      <h4>2. Ne-waza (Sol &amp; Contrôles)</h4>
+      <div class="list-card" style="margin-top:8px">
+        ${sols.map(f => `<button type="button" class="row-item" data-open="fiche:${f.id}"><div class="plate thumb-sm"><svg viewBox="0 0 160 100"><use href="#${f.sc}"/></svg></div><div class="row-main"><b>${esc(f.titre)}</b><small class="mono">${esc(f.jp)} · ${esc(f.niv)}</small></div><i class="chev"></i></button>`).join("")}
+      </div>
+      <h4>3. Enchaînements &amp; Liaisons</h4>
+      <div class="filters" style="margin-top:8px">
+        ${renraku ? `<button type="button" class="btn sm ghost" data-open="fiche:${renraku.id}">Renraku &amp; Kaeshi →</button>` : ""}
+        ${liaison ? `<button type="button" class="btn sm ghost" data-open="fiche:${liaison.id}">Liaison Debout-Sol →</button>` : ""}
+      </div>
+      <button type="button" class="btn full" id="uv2-redraw" style="margin-top:18px">Nouveau tirage au sort</button>
+    `, () => openUV2Draw());
+    if ($("uv2-redraw")) $("uv2-redraw").addEventListener("click", () => { haptic(14); openUV2Draw(); });
+  }
+
+  function openNewFicheForm() {
+    const cats = ["Projections","Sol","Fondamentaux","Prises & Tactique","Uchikomi","Kata 1er & 2e Dan","UV Technique 1er Dan"];
+    const scenes = [
+      ["j-seoi","Projection d'épaule / Hanche"],["j-osoto","Fauchage extérieur"],["j-deashi","Balayage Ashi-waza"],
+      ["j-uchimata","Uchi-mata / Hanche"],["j-taiotoshi","Tai-otoshi / Bras"],["j-tomoe","Sacrifice Sutemi"],
+      ["j-newaza","Sol / Immobilisation"],["j-sankaku","Sol / Étranglement"],["j-kumikata","Kumi-kata / Garde"],
+      ["j-uchikomi","Uchikomi / Entrée"],["j-kata-rei","Kata / Cérémonial"],["j-uv-gokyo","UV2 / Gokyo"]
+    ];
+    Drawer.open("Nouvelle fiche Judo", `
+      <h2>Créer une fiche personnelle</h2>
+      <p style="font-size:0.84rem;color:var(--ink-2);margin-top:4px">Ta fiche est sauvegardée localement, indexée dans la recherche et incluse dans tes sauvegardes JSON.</p>
+      <div class="form-grid" style="margin-top:14px">
+        <div><label class="field-lbl" for="cf-titre">Titre français *</label><input class="input-sm" id="cf-titre" type="text" placeholder="Ex. Mon enchaînement spécial"></div>
+        <div><label class="field-lbl" for="cf-jp">Nom japonais *</label><input class="input-sm" id="cf-jp" type="text" placeholder="Ex. Ko-uchi → Seoi"></div>
+        <div><label class="field-lbl" for="cf-cat">Catégorie</label><select class="input-sm" id="cf-cat">${cats.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("")}</select></div>
+        <div><label class="field-lbl" for="cf-niv">Niveau</label><select class="input-sm" id="cf-niv"><option>Débutant</option><option selected>Confirmé</option><option>Élite</option></select></div>
+        <div><label class="field-lbl" for="cf-sc">Illustration</label><select class="input-sm" id="cf-sc">${scenes.map(([id, lbl]) => `<option value="${id}">${esc(lbl)}</option>`).join("")}</select></div>
+        <div><label class="field-lbl" for="cf-dur">Durée (min)</label><input class="input-sm" id="cf-dur" type="number" min="2" max="60" value="8"></div>
+      </div>
+      <div style="margin-top:10px"><label class="field-lbl" for="cf-cle">Principe clé *</label><input class="input-sm" id="cf-cle" type="text" placeholder="Ex. Fixer la manche avant le pivot..."></div>
+      <div style="margin-top:10px"><label class="field-lbl" for="cf-etapes">Étapes (1 par ligne)</label><textarea class="fiche-note-area" id="cf-etapes" placeholder="Kuzushi : ...&#10;Tsukuri : ...&#10;Kake : ..."></textarea></div>
+      <div style="margin-top:10px"><label class="field-lbl" for="cf-err">Erreurs à éviter (1 par ligne)</label><textarea class="fiche-note-area" id="cf-err" style="min-height:52px" placeholder="Ex. Rester trop loin..."></textarea></div>
+      <div style="margin-top:10px"><label class="field-lbl" for="cf-var">Variante / Enchaînement</label><input class="input-sm" id="cf-var" type="text" placeholder="Ex. Enchaîner vers Juji-gatame au sol"></div>
+      <button type="button" class="btn full tatami" id="cf-save" style="margin-top:16px">Enregistrer la fiche</button>
+    `);
+    $("cf-save").addEventListener("click", () => {
+      const titre = $("cf-titre").value.trim();
+      const jp = $("cf-jp").value.trim();
+      const cle = $("cf-cle").value.trim();
+      if (!titre || !jp || !cle) { showToast("Remplis le titre, le nom japonais et le principe clé."); return; }
+      const etapes = $("cf-etapes").value.split("\n").map(s => s.trim()).filter(Boolean);
+      const erreurs = $("cf-err").value.split("\n").map(s => s.trim()).filter(Boolean);
+      const newF = {
+        id: "perso-" + Date.now(),
+        sc: $("cf-sc").value || "j-seoi",
+        titre, jp,
+        cat: $("cf-cat").value,
+        niv: $("cf-niv").value,
+        dur: Math.max(2, Math.min(60, Number($("cf-dur").value) || 8)),
+        cle,
+        etapes: etapes.length ? etapes : [cle],
+        erreurs: erreurs.length ? erreurs : ["Précipiter l'entrée sans déséquilibre préalable."],
+        var: $("cf-var").value.trim() || "Travailler à droite et à gauche en déplacement.",
+        sec: "",
+        custom: true
+      };
+      customFiches.push(newF);
+      FICHES.push(newF);
+      Store.set("customFiches", customFiches);
+      rebuildSearchIndex();
+      syncDynamicCounts();
+      renderFiches();
+      renderCarnet();
+      haptic(16);
+      openFiche(newF.id);
+      showToast("Fiche personnelle ajoutée !");
+    });
+  }
+
+  if ($("btn-uv2-draw")) $("btn-uv2-draw").addEventListener("click", () => { haptic(12); openUV2Draw(); });
+  if ($("btn-new-fiche")) $("btn-new-fiche").addEventListener("click", () => { haptic(12); openNewFicheForm(); });
 
   $("je-list").innerHTML = ELITE.map((s, i) => `<button type="button" class="row-item cascade-in" style="--stagger:${i}" data-open="elite:${s.id}"><div class="plate thumb"><svg viewBox="0 0 160 100"><use href="#${s.sc}"/></svg></div><div class="row-main"><b>${esc(s.titre)}</b><small class="mono">${esc(s.tag)}</small></div><i class="chev"></i></button>`).join("");
 
@@ -5985,7 +6196,7 @@
     $("cp-go").addEventListener("click", () => {
       let pool = EXOS.slice();
       if (composerCfg.obj === "Force") pool = EXOS.filter(x => ["Jambes & Hanches", "Haut du corps & Grip"].includes(x.cat));
-      else if (composerCfg.obj === "Explosivité") pool = EXOS.filter(x => ["squat-saute","bulgare","fentes","fentes-sautees","skater-jumps","burpees","genoux","pont","pompes-diamant","sit-through"].includes(x.id));
+      else if (composerCfg.obj === "Explosivité") pool = EXOS.filter(x => ["squat-saute","bulgare","pistol-squat","fentes","fentes-sautees","skater-jumps","burpees","genoux","pont","pompes-diamant","pompes-pike","sit-through"].includes(x.id));
       else if (composerCfg.obj === "Grip & Haut") pool = EXOS.filter(x => x.cat === "Haut du corps & Grip");
       else if (composerCfg.obj === "Gainage") pool = EXOS.filter(x => x.cat === "Gainage");
       else if (composerCfg.obj === "Mobilité") pool = EXOS.filter(x => ["fente-mob","mob-90-90","cossack","bird-dog","dead-bug","pont","nuque-iso","pont-thoracique"].includes(x.id));
@@ -7174,7 +7385,7 @@
         view: document.documentElement.dataset.view || "simple",
         points: Store.get("points", []),
         logs, bio, comps, mastery, weekPlan,
-        ficheNotes, lexReview,
+        ficheNotes, lexReview, customFiches,
         favs: Favs.all()
       };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
@@ -7222,6 +7433,7 @@
               mastery: { ...(data.mastery || {}), ...mastery },
               ficheNotes: { ...(data.ficheNotes || {}), ...ficheNotes },
               lexReview: { ...(data.lexReview || {}), ...lexReview },
+              customFiches: union(customFiches, data.customFiches),
               favs: [...Favs.all(), ...(Array.isArray(data.favs) ? data.favs : [])],
               points: Array.isArray(data.points) && data.points.length > pts.length ? data.points : pts
             };
@@ -7251,6 +7463,14 @@
           if (src.mastery && typeof src.mastery === "object") { mastery = src.mastery; Store.set("mastery", mastery); }
           if (src.ficheNotes && typeof src.ficheNotes === "object") { ficheNotes = src.ficheNotes; Store.set("notes", ficheNotes); }
           if (src.lexReview && typeof src.lexReview === "object") { lexReview = src.lexReview; Store.set("lexReview", lexReview); }
+          if (Array.isArray(src.customFiches)) {
+            customFiches = src.customFiches.filter(x => x && typeof x === "object" && x.id && x.titre);
+            Store.set("customFiches", customFiches);
+            for (let i = FICHES.length - 1; i >= 0; i--) { if (FICHES[i].custom) FICHES.splice(i, 1); }
+            customFiches.forEach(cf => { if (!FICHES.some(f => f.id === cf.id)) FICHES.push(cf); });
+            rebuildSearchIndex();
+            syncDynamicCounts();
+          }
           if (Array.isArray(src.weekPlan) && src.weekPlan.length === 7) { weekPlan = src.weekPlan; Store.set("weekPlan", weekPlan); }
           if (Array.isArray(src.favs)) { Favs.set = new Set(src.favs.filter(x => typeof x === "string")); Store.set("favs", Favs.all()); }
           renderHomeHero(); renderHomeDashboard(); renderWeekPlanner(); renderFiches(); renderExos(); renderComposer(); renderCarnet(); renderParametres();
@@ -8250,3 +8470,5 @@
 </script>
 </body>
 </html>
+Kinza_Judo_Preparation_Physique-v20.html
+Affichage de Kinza_Judo_Preparation_Physique-v20.html.
